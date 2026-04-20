@@ -1,0 +1,91 @@
+module encryption(
+input [3:0] data,
+input [3:0] key,
+output [3:0] encrypted
+);
+
+assign encrypted = data ^ key;
+
+endmodule
+
+
+module decryption(
+input [3:0] encrypted,
+input [3:0] key,
+output [3:0] decrypted
+);
+
+assign decrypted = encrypted ^ key;
+
+endmodule
+
+
+module vlsi_encryption_top(
+input [3:0] data,
+input [3:0] password,
+output [3:0] encrypted,
+output [3:0] decrypted
+);
+
+encryption enc(
+.data(data),
+.key(password),
+.encrypted(encrypted)
+);
+
+decryption dec(
+.encrypted(encrypted),
+.key(password),
+.decrypted(decrypted)
+
+
+
+`timescale 1ns/1ps
+
+module testbench;
+
+reg [3:0] data;
+reg [3:0] password;
+
+wire [3:0] encrypted;
+wire [3:0] decrypted;
+
+vlsi_encryption_top uut(
+.data(data),
+.password(password),
+.encrypted(encrypted),
+.decrypted(decrypted)
+);
+
+initial
+begin
+
+$dumpfile("dump.vcd");
+$dumpvars(0,testbench);
+
+// Test Case 1
+
+data = 4'b1010;
+password = 4'b1100;
+
+#10;
+
+// Test Case 2
+
+data = 4'b0110;
+password = 4'b0011;
+
+#10;
+
+// Test Case 3
+
+data = 4'b1111;
+password = 4'b0101;
+
+#10;
+
+$finish;
+
+end
+
+endmodule
